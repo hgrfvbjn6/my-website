@@ -3,31 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>موقعي الشخصي</title>
+<title>رعد | R3AD</title>
 <style>
-body { margin:0; font-family: sans-serif; background: #f0f4ff; text-align:center; }
-header { background: #4f46e5; color:white; padding:60px 20px; }
-header h1 { font-size:38px; margin:0; }
-header p { font-size:18px; opacity:0.9; }
-.box { background:white; margin:-30px 20px 20px; padding:30px 20px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.1); }
-.btn { display:inline-block; background:#4f46e5; color:white; padding:14px 30px; border-radius:30px; text-decoration:none; font-weight:bold; margin-top:15px; }
-footer { color:#888; padding:20px; font-size:14px; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:black; color:#00ff41; font-family: monospace; text-align:center; overflow-x:hidden; }
+canvas { position:fixed; top:0; left:0; z-index:-1; }
+header { padding:70px 20px 30px; }
+header h1 { font-size:55px; text-shadow:0 0 20px #00ff41; }
+header p { font-size:20px; margin-top:10px; color:#aaffcc; }
+.box { background:rgba(0,20,0,0.85); border:1px solid #00ff41; margin:20px; padding:30px 20px; border-radius:15px; box-shadow:0 0 25px #00ff41; }
+.btn { display:inline-block; background:#00ff41; color:black; padding:14px 35px; border-radius:30px; text-decoration:none; font-weight:bold; font-size:18px; margin-top:15px; box-shadow:0 0 20px #00ff41; }
+.user { font-size:22px; margin-top:15px; color:white; direction:ltr; }
+footer { color:#00ff41; padding:20px; opacity:0.6; }
 </style>
 </head>
 <body>
+<canvas id="matrix"></canvas>
 
 <header>
-<h1>أهلا فيك في موقعي 👋</h1>
-<p>هذا أول موقع أسويه، ولسى الجاي أحلى</p>
+<h1>رعد ⚡ R3AD</h1>
+<p>> مرحباً فيك في عالم الهكر...<br>تم اختراق النظام بنجاح 😈</p>
 </header>
 
 <div class="box">
 <h2>من أنا؟</h2>
-<p>أنا عمران، وأحب أتعلم برمجة وتصميم المواقع.</p>
-<a class="btn" href="https://wa.me/966500000000">تواصل معي</a>
+<p style="margin-top:10px;">أنا رعد، أحب البرمجة وعالم الهكر.</p>
+<p class="user">@q_3qew</p>
+<a class="btn" href="https://t.me/q_3qew">تواصل معي على تيليجرام</a>
 </div>
 
-<footer>صُنع بحب ❤️ - 2026</footer>
+<footer>© 2026 رعد - R3AD | HACKED BY R3AD</footer>
 
+<script>
+var c = document.getElementById("matrix");
+var ctx = c.getContext("2d");
+c.height = window.innerHeight;
+c.width = window.innerWidth;
+var chars = "01アイラドR3AD$#@";
+chars = chars.split("");
+var font_size = 14;
+var columns = c.width/font_size;
+var drops = [];
+for(var x=0; x<columns; x++) drops[x]=1;
+function draw(){
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,c.width,c.height);
+ctx.fillStyle="#00ff41";
+ctx.font=font_size+"px monospace";
+for(var i=0; i<drops.length; i++){
+var text = chars[Math.floor(Math.random()*chars.length)];
+ctx.fillText(text, i*font_size, drops[i]*font_size);
+if(drops[i]*font_size > c.height && Math.random()>0.975) drops[i]=0;
+drops[i]++;
+}
+}
+setInterval(draw,33);
+</script>
 </body>
 </html>
